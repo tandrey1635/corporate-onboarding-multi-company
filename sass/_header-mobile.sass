@@ -1,0 +1,97 @@
+@use 'base/index' as *
+
+.header
+	position: sticky
+	top: 50px
+	z-index: 100
+	min-height: 120px
+	border-bottom: 2px solid
+	@media (max-width: 991px)
+		min-height: 80px
+	@media (max-width: 425px)
+		min-height: 60px
+	&_gc
+		background: $grandCapitalBg
+		backdrop-filter: blur(20px)
+		border-bottom: 2px solid $defaultBorder
+	&_avexima
+		background: $aveximaBg
+	&__main__wrapper, &__wrapper
+		@include flexCenter(space-between)
+		min-height: inherit
+	&__wrapper
+		width: 70%
+		@media (max-width: 1200px)
+			width: 75%
+		@media (max-width: 991px)
+			padding: 15px 0
+			@include absolute(-20dvh)
+			flex-direction: column
+			justify-content: space-evenly
+			width: 100%
+			height: 85dvh
+			opacity: 0
+			pointer-events: none
+			transition: .3s all
+			z-index: 20
+		&_gc
+			@media (max-width: 991px)
+				background: $grandCapitalSecondBg
+		&_avexima
+			@media (max-width: 991px)
+				background: $aveximaBg
+		&.header__mobile__active
+			top: 97px
+			opacity: 1
+			pointer-events: all
+			transition: .3s all
+			@media (max-width: 425px)
+				top: 82px
+	&__left
+		width: 173px
+		min-height: 36px
+	&__logo
+		width: inherit
+		height: 95px
+		img
+			object-fit: contain
+		@media (max-width: 991px)
+			position: relative
+			z-index: 22
+		@media (max-width: 425px)
+			padding: 10px 0
+			height: 80px
+	&__nav
+		min-width: 100%
+		@media (max-width: 991px)
+			min-width: auto
+			width: 100%
+			display: grid
+		@media (max-width: 425px)
+			width: 90%
+	&__menu
+		@include flexCenter(space-between)
+		min-width: inherit
+		@media (max-width: 991px)
+			flex-direction: column
+			width: auto
+			gap: 40px
+		@media (max-width: 425px)
+			align-items: flex-start
+	&__list
+		position: relative
+	&__link
+		font-weight: 500
+		font-size: 15px
+		line-height: 333%
+		text-align: center
+		&:hover
+			color: $secondColor
+		@media (max-width: 1200px)
+			line-height: 150%
+		@media (max-width: 1024px)
+			font-size: 14px
+		@media (max-width: 991px)
+			font-size: 18px
+		&_gc
+			color: $defaultColor

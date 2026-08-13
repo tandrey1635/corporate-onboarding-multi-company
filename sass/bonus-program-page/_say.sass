@@ -1,0 +1,96 @@
+@use '../base/index' as *
+
+.say
+	padding-top: 80px
+	@media (max-width: 1200px)
+		padding-top: 64px
+	@media (max-width: 425px)
+		padding-top: 32px
+	&__wrapper
+		margin-top: 60px
+		display: grid
+		grid-template-columns: repeat(2, 1fr)
+		gap: 33px 50px
+		counter-reset: first-counter
+		@media (max-width: 1200px)
+			@include flexReverseAxis
+			align-items: center
+			margin-top: 32px
+	&__item
+		position: relative
+		@include flexHorisontalCenter
+		flex-direction: column
+		padding: 22px 55px 24px 69px
+		border-radius: 30px
+		min-height: 180px
+		box-shadow: 5px 3px 9px $mainShadow
+		@media (max-width: 1200px)
+			width: 65%
+		@media (max-width: 768px)
+			width: 80%
+		@media (max-width: 576px)
+			width: 100%
+		@media (max-width: 425px)
+			padding: 32px
+			min-height: 150px
+		@media (max-width: 375px)
+			min-height: 120px
+			padding: 24px
+		&::before
+			font-family: $secondFont
+			@include flexCenter
+			@include before(-15px, -25px)
+			content: counter(first-counter)
+			counter-increment: first-counter
+			width: 50px
+			height: 50px
+			border-radius: 50%
+			z-index: 10
+			font-weight: 700
+			font-size: 30px
+			box-shadow: 5px 3px 9px $mainShadow
+			@media (max-width: 1300px)
+				left: -8px
+			@media (max-width: 425px)
+				font-size: 24px
+				top: -10px
+				width: 40px
+				height: 40px
+			@media (max-width: 375px)
+				font-size: 20px
+				width: 35px
+				height: 35px
+		&_gc
+			background: $grandCapitalBg
+			&::before
+				background: $grandCapitalSecondBg
+				color: $secondColor
+		&_avexima
+			background: $aveximaBg
+			&::before
+				background: $aveximaSecondBg
+				color: $secondColor
+		&:last-child
+			grid-column: 2
+			grid-row: 3
+		&_img
+			padding: 0
+			filter: grayscale(1)
+			&::before
+				display: none
+			&_big
+				grid-row: span 2
+	&__header
+		font-weight: 700
+	&__header, &__text
+		font-size: 23px
+		@media (max-width: 480px)
+			font-size: 20px
+		@media (max-width: 425px)
+			font-size: 18px
+		@media (max-width: 375px)
+			font-size: 16px
+	&__text
+		white-space: pre-line
+		@media (max-width: 1200px)
+			white-space: normal

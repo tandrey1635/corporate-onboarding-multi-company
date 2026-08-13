@@ -1,0 +1,77 @@
+@use '../base/index' as *
+
+.types
+	padding-top: 80px
+	@media (max-width: 1200px)
+		padding-top: 64px
+	@media (max-width: 425px)
+		padding-top: 32px
+	&__wrapper
+		display: grid
+		margin-top: 32px
+		gap: 32px
+	&__item
+		padding: 0px 32px
+		@include flexCenter(space-between)
+		gap: 36px
+		border-radius: 32px
+		min-height: 304px
+		box-shadow: 5px 3px 9px $mainShadow
+		@media (max-width: 1300px)
+			flex-direction: column
+			padding: 32px
+			margin: 0 auto
+			text-align: center
+			width: 65%
+		@media (max-width: 768px)
+			width: 80%
+		@media (max-width: 576px)
+			width: 100%
+		@media (max-width: 425px)
+			gap: 16px
+		&_gc
+			background: $grandCapitalBg
+		&_avexima
+			@include doubleBackground('img/bonus-program-page/types-bg.png', cover, $aveximaBg)
+	&__img
+		margin-left: -56px
+		flex-shrink: 0
+		width: 300px
+		height: 275px
+		@media (max-width: 1300px)
+			margin-left: 0
+		@media (max-width: 768px)
+			width: 250px
+			height: 225px
+		@media (max-width: 425px)
+			width: 200px
+			height: 175px
+		@media (max-width: 375px)
+			width: 150px
+			height: 125px
+		img
+			object-fit: contain
+	&__header
+		font-weight: 700
+		font-size: 24px
+		line-height: 133%
+		@media (max-width: 480px)
+			font-size: 22px
+		@media (max-width: 425px)
+			font-size: 20px
+		@media (max-width: 375px)
+			font-size: 18px
+	span
+		font-weight: 700
+	&__text
+		margin-top: 10px
+		white-space: pre-line
+		@media (max-width: 1300px)
+			white-space: normal
+			margin-top: 20px
+			font-size: 20px
+		@media (max-width: 425px)
+			font-size: 18px
+			margin-top: 10px
+		@media (max-width: 375px)
+			font-size: 16px

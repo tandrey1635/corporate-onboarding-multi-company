@@ -1,0 +1,63 @@
+@use 'base/index' as *
+
+.about
+	padding-top: 64px
+	@media (max-width: 425px)
+		padding-top: 32px
+	&__wrapper
+		margin-top: 32px
+		display: grid
+		grid-template-columns: repeat(4, .1fr) .6fr
+		gap: 16px
+		@media (max-width: 991px)
+			@include flexReverseAxis
+			align-items: center
+	&__item
+		@include flexVerticalCenter
+		min-height: 186px
+		border-radius: 32px
+		padding: 32px 26px
+		box-shadow: 5px 3px 9px $mainShadow
+		@media (max-width: 991px)
+			width: 65%
+		@media (max-width: 768px)
+			width: 80%
+		@media (max-width: 576px)
+			width: 100%
+			min-height: 160px
+		&:nth-child(1)
+			grid-column: span 3
+			@media (max-width: 991px)
+				height: 186px
+			@media (max-width: 576px)
+				height: 160px
+		&:nth-child(2)
+			grid-column: span 2
+		&:nth-child(3)
+			grid-column: span 4
+		&_gc
+			background: $grandCapitalBg
+			&:first-child
+				background: $grandCapitalSecondBg
+		&_avexima
+			background: $aveximaBg
+			&:first-child
+				background: $aveximaSecondBg
+		img
+			height: 85%
+			object-fit: contain
+	&__text
+		font-weight: normal
+		line-height: 138%
+		font-size: 20px
+		white-space: pre-line
+		@media (max-width: 1200px)
+			white-space: normal
+		@media (max-width: 991px)
+			text-align: center
+		@media (max-width: 425px)
+			font-size: 18px
+		@media (max-width: 375px)
+			font-size: 16px
+		span
+			font-weight: 700

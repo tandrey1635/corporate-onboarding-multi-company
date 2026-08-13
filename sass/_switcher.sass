@@ -1,0 +1,77 @@
+@use 'base/index' as *
+
+.languages
+	position: sticky
+	width: 100%
+	height: 50px
+	top: 0
+	z-index: 30
+	background: $secondBg
+
+/* Переключатель Switcher */
+.block__label__languages
+	@include flexCenter(flex-end)
+	padding: 10px 0
+	@media (max-width: 425px)
+		justify-content: center
+
+/* Текст чекбокса */
+.label__languages
+	font-size: 18px
+	font-weight: 700
+	cursor: pointer
+
+/* Стандартный чекбокс */
+.default__languages
+	display: none
+
+.custom__checkbox__wrapper
+	@include flexVerticalCenter
+	gap: 10px
+
+/* Кастомный чекбокс */
+.custom__languages
+	position: relative
+	display: block
+	width: 60px
+	height: 30px
+	background: $grandCapitalSecondBg
+	cursor: pointer
+	transition: .5s
+	border-radius: 34px
+	box-shadow: 0 3px 3px $defaultShadow
+	/* Внутренний круг */
+	&::before
+		@include before(2px, 5px)
+		background: $secondBg
+		width: 25px
+		height: 25px
+		transition: .5s
+		border-radius: 50%
+		box-shadow: 0 3px 3px $defaultShadow
+
+/* При состоянии checked - показываем внутренний чекбокс */
+.default__languages:checked + .custom__checkbox__wrapper > .custom__languages
+	background: $aveximaSecondBg
+
+/* При состоянии checked - показываем внутренний чекбокс */
+.default__languages:checked + .custom__checkbox__wrapper > .custom__languages::before
+	background: $secondBg
+
+/* При состоянии checked - показываем внутренний чекбокс */
+.default__languages:checked + .custom__checkbox__wrapper > .custom__languages::before
+	transform: translateX(26px)
+
+
+.default__languages:not(:checked) + .custom__checkbox__wrapper
+	.label__languages:first-child
+		color: $grandCapitalColor
+	.label__languages:last-child
+		color: $defaultColor
+
+
+.default__languages:checked + .custom__checkbox__wrapper
+	.label__languages:first-child
+		color: $defaultColor
+	.label__languages:last-child
+		color: $aveximaColor

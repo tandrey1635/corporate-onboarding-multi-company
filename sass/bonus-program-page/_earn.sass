@@ -1,0 +1,152 @@
+@use '../base/index' as *
+
+.earn
+	padding-top: 80px
+	@media (max-width: 1200px)
+		padding-top: 64px
+	@media (max-width: 425px)
+		padding-top: 32px
+	&__wrapper
+		margin-top: 30px
+		@include flexHorisontalCenter
+		gap: 16px
+		flex-wrap: wrap
+		align-items: flex-start
+		@media (max-width: 1200px)
+			flex-direction: column
+			align-items: center
+	&__item
+		width: 48%
+		min-height: 218px
+		border-radius: 32px
+		box-shadow: 5px 3px 9px $mainShadow
+		@media (max-width: 1200px)
+			width: 50%
+		@media (max-width: 991px)
+			width: 65%
+		@media (max-width: 768px)
+			width: 80%
+		@media (max-width: 576px)
+			width: 100%
+		@media (max-width: 425px)
+			min-height: 180px
+		&_gc
+			background: $grandCapitalBg
+		&_avexima
+			background: $aveximaBg
+	&__top
+		@include flexVerticalCenter
+		gap: 16px
+		padding: 32px
+		border-radius: inherit
+		@media (max-width: 425px)
+			padding: 24px
+	&__bottom
+		position: relative
+		padding: 16px 32px 32px 32px
+		display: none
+		gap: 16px
+		@media (max-width: 425px)
+			padding: 24px
+		&::before
+			@include before(0, 50%)
+			width: 90%
+			transform: translateX(-50%)
+		&_gc
+			&::before
+				border-top: 2px solid $grandCapitalBorder
+		&_avexima
+			&::before
+				border-top: 2px solid $aveximaBorder
+	&__img
+		flex-shrink: 0
+		width: 135px
+		height: 155px
+		@media (max-width: 480px)
+			width: 120px
+			height: 120px
+		@media (max-width: 425px)
+			width: 100px
+			height: 100px
+		@media (max-width: 375px)
+			width: 80px
+			height: 80px
+		img
+			object-fit: contain
+	&__header
+		font-size: 22px
+		line-height: 133%
+		@media (max-width: 425px)
+			font-size: 20px
+		@media (max-width: 375px)
+			font-size: 18px
+	&__points
+		@include flexCenter
+		padding: 5.97px 14px
+		width: 132px
+		margin-top: 16px
+		border-radius: 100px
+		background: $secondBg
+		font-weight: 700
+		font-size: 16px
+		line-height: 138%
+	&__btn
+		margin-top: 16px
+		position: relative
+		width: 56px
+		height: 56px
+		background: $secondBg
+		border-radius: 50%
+		cursor: pointer
+		@media (max-width: 425px)
+			width: 45px
+			height: 45px
+		@media (max-width: 375px)
+			width: 40px
+			height: 40px
+		&::before
+			@include before(50%, 50%)
+			transform: translate(-50%, -50%)
+			width: 20px
+			height: 30px
+		&_gc
+			&::before
+				@include background('icons/bonus-program-page/gc-earn-icon.svg', contain)
+		&_avexima
+			&::before
+				@include background('icons/bonus-program-page/avexima-earn-icon.svg', contain)
+	&__block__text
+		padding: 12px 16px
+		border-radius: 12px
+		white-space: pre-line
+		&_gc
+			color: $defaultColor
+			background: $grandCapitalSecondBg
+		&_avexima
+			color: $secondColor
+			background: $aveximaSecondBg
+	&__text, &__menu
+		font-size: 16px
+	&__text
+		white-space: pre-line
+		@media (max-width: 1200px)
+			white-space: normal
+	a
+		display: inline-flex
+		text-decoration: underline
+		font-weight: 700
+	span
+		font-weight: 700
+		&.gc
+			color: $defaultColor
+		&.avexima
+			color: $aveximaColor
+	&__menu
+		list-style: disc
+		margin-left: 20px
+	.accordeon-active
+		display: flex
+		flex-direction: column
+	.accordeon-active-icon
+		&::before
+			transform: translate(-50%, -50%) rotate(180deg)

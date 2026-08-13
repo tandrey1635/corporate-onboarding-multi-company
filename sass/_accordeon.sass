@@ -1,0 +1,181 @@
+@use 'base/index' as *
+
+.accordeon
+	width: 100%
+	margin: 0 auto
+	&_dress__code
+		box-shadow: 5px 3px 9px $mainShadow
+		border-radius: 30px
+	&__wrapper
+		margin-top: 51px
+		@include flexReverseAxis
+		gap: 45px
+		@media (max-width: 425px)
+			gap: 32px
+			margin-top: 32px
+	&__item
+		@include flexVerticalCenter
+		padding: 30px 20px
+		border-radius: 30px
+		min-height: 100px
+		padding-left: 94px
+		position: relative
+		cursor: pointer
+		box-shadow: 5px 3px 9px $mainShadow
+		@media (max-width: 1200px)
+			padding-left: 64px
+		@media (max-width: 991px)
+			padding-left: 56px
+		@media (max-width: 576px)
+			padding: 32px
+		@media (max-width: 425px)
+			padding: 20px
+			min-height: 80px
+			border-radius: 20px
+		&::after
+			width: 55px
+			height: 55px
+			@include after(50%, 20px)
+			transform: translateY(-50%)
+			border-radius: 50%
+			@media (max-width: 425px)
+				width: 40px
+				height: 40px
+			@media (max-width: 375px)
+				width: 30px
+				height: 30px
+		&_dress__code
+			&_gc
+				background: $grandCapitalBg
+			&_avexima
+				background: $aveximaBg
+			&::after
+				@include after(100%, 0)
+				@media (max-width: 425px)
+					top: 90%
+					right: -10px
+			&_gc
+				&::after
+					@include background('icons/gc-accordeon-cursor.svg')
+			&_avexima
+				&::after
+					@include background('icons/avexima-accordeon-cursor.svg')
+		&_gc
+			background: $grandCapitalBg
+			&::after
+				@include doubleBackground('icons/gc-accordeon-icon.svg', 50%, $secondBg)
+		&_avexima
+			background: $aveximaBg
+			&::after
+				@include doubleBackground('icons/avexima-accordeon-icon.svg', 50%, $secondBg)
+	&__header
+		width: 90%
+		font-size: 25px
+		@media (max-width: 576px)
+			font-size: 22px
+		@media (max-width: 480px)
+			font-size: 20px
+		@media (max-width: 425px)
+			font-size: 18px
+		@media (max-width: 375px)
+			font-size: 16px!important
+		&_dress__code
+			width: 100%
+			font-size: 23px
+			@media (max-width: 576px)
+				font-size: 20px
+			@media (max-width: 480px)
+				font-size: 18px
+		&__span
+			font-weight: 400
+	&__description
+		display: none
+		margin-top: 83px
+		justify-content: center
+		gap: 60px
+		@media (max-width: 1200px)
+			gap: 32px
+		@media (max-width: 991px)
+			margin-top: 64px
+		@media (max-width: 425px)
+			margin-top: 32px
+		&__item
+			padding: 18px 9px
+			@include flexVerticalCenter
+			flex-direction: column
+			width: 250px
+			min-height: 320px
+			border-radius: 50px
+			box-shadow: 5px 3px 9px $mainShadow
+			@media (max-width: 991px)
+				border-radius: 30px
+			@media (max-width: 480px)
+				width: 220px
+				min-height: 280px
+			@media (max-width: 425px)
+				width: 200px
+				min-height: 250px
+				border-radius: 20px!important
+			&_gc
+				background: $grandCapitalBg
+			&_avexima
+				background: $aveximaBg
+			&_dress__code
+				padding: 0
+				min-height: auto
+				height: 320px
+				border-radius: 30px
+				background: transparent
+				@media (max-width: 1024px)
+					height: 280px
+				@media (max-width: 991px)
+					height: 320px
+				@media (max-width: 576px)
+					width: 250px
+				@media (max-width: 425px)
+					width: 200px
+					height: 265px
+		&__img
+			width: 120px
+			height: 120px
+			border-radius: 50%
+			box-shadow: 5px 3px 9px $mainShadow
+			@media (max-width: 425px)
+				width: 100px
+				height: 100px
+		&__info
+			margin-top: 5px
+			display: grid
+			justify-items: center
+			gap: 8px
+			font-size: 16px
+			@media (max-width: 425px)
+				font-size: 14px
+		&__header
+			text-align: center
+		&__text
+			text-align: center
+			white-space: pre-line
+		&_dress__code
+			margin: 30px
+			gap: 33px
+	.accordeon-active
+		display: flex
+		@media (max-width: 991px)
+			display: grid
+			grid-template-columns: repeat(2, 1fr)
+			place-items: center
+			gap: 64px
+		с
+			gap: 32px
+		@media (max-width: 576px)
+			grid-template-columns: 1fr
+	.accordeon-active-icon
+		&::after
+			border-radius: 50%
+			transform: rotate(180deg) translateY(50%)
+	&__item
+		&_dress__code
+			&_gc.accordeon-active-icon, &_avexima.accordeon-active-icon
+				&::after
+					transform: translateY(-50%)
